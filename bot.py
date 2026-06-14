@@ -594,14 +594,14 @@ async def slash_ts(interaction: discord.Interaction, query: str, count: int = 4)
 #  Entry point
 # ──────────────────────────────────────────
 if __name__ == "__main__":
-    if not BOT_TOKEN or BOT_TOKEN == "YOUR_BOT_TOKEN_HERE":
-        log.warning("⚠️ Токен не задан в конфигурации!")
-        # Запрашиваем токен в консоли и убираем лишние пробелы по краям
-        BOT_TOKEN = input("🔑 Пожалуйста, вставьте токен вашего бота и нажмите Enter: ").strip()
+    # Если токен из config.py пустой, берем его из переменных окружения Railway
+    final_token = BOT_TOKEN
+    
+    if not final_token or final_token == "YOUR_BOT_TOKEN_HERE":
+        final_token = os.getenv("DISCORD_TOKEN")
         
-        # Если пользователь ничего не ввел и нажал Enter
-        if not BOT_TOKEN:
-            log.critical("❌ Токен не был введен. Завершение работы.")
-            raise SystemExit(1)
-            
-    bot.run(BOT_TOKEN, log_handler=None)
+    if not final_token:
+        log.critical("❌ Токен не задан! Зайди в Railway -> Variables и добавь DISCORD_TOKEN.")
+        raise SystemExit(1)
+        
+    bot.run(final_token, log_handler=None)
