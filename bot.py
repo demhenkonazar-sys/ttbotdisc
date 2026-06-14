@@ -595,6 +595,13 @@ async def slash_ts(interaction: discord.Interaction, query: str, count: int = 4)
 # ──────────────────────────────────────────
 if __name__ == "__main__":
     if not BOT_TOKEN or BOT_TOKEN == "YOUR_BOT_TOKEN_HERE":
-        log.critical("❌ Токен не задан! Открой config.py и вставь токен.")
-        raise SystemExit(1)
+        log.warning("⚠️ Токен не задан в конфигурации!")
+        # Запрашиваем токен в консоли и убираем лишние пробелы по краям
+        BOT_TOKEN = input("🔑 Пожалуйста, вставьте токен вашего бота и нажмите Enter: ").strip()
+        
+        # Если пользователь ничего не ввел и нажал Enter
+        if not BOT_TOKEN:
+            log.critical("❌ Токен не был введен. Завершение работы.")
+            raise SystemExit(1)
+            
     bot.run(BOT_TOKEN, log_handler=None)
